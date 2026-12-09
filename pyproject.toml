@@ -4,26 +4,26 @@ requires = ["setuptools>=77", "setuptools_scm>=8"]
 
 [dependency-groups]
 dev = [
-  "cfchecker>=4.1.0",
-  "deptry>=0.25.1",
-  "mypy>=1.15.0",
-  "myst-parser>=4.0.1",
-  "pandas-stubs>=1.4.0",
-  "pre-commit>=4.3.0",
+  "cfchecker>=4.1.0; python_version >= '3.14'",
+  "deptry>=0.25.1; python_version >= '3.14'",
+  "mypy>=1.15.0; python_version >= '3.14'",
+  "myst-parser>=4.0.1; python_version >= '3.14'",
+  "pandas-stubs>=1.4.0; python_version >= '3.14'",
+  "pre-commit>=4.3.0; python_version >= '3.14'",
   "py>=1.11.0",
-  "pydata-sphinx-theme>=0.16.1",
+  "pydata-sphinx-theme>=0.16.1; python_version >= '3.14'",
   "pytest>=7.0",
   "pytest-cov>=5.0",
-  "setuptools>=64.0",
-  "shapely>=2.1",
-  "sphinx-autoapi>=3.6.0"
+  "setuptools>=64.0; python_version >= '3.14'",
+  "shapely>=2.1; python_version >= '3.14'",
+  "sphinx-autoapi>=3.6.0; python_version >= '3.14'"
 ]
 lab = [
-  "distributed>=2024.6",
-  "jupyterlab>=4.5.7",
-  "jupyterlab-execute-time>=3.3.0",
-  "matplotlib>=3.10.9",
-  "xarray-sentinel[s3,zarr]"
+  "distributed>=2024.6; python_version >= '3.14'",
+  "jupyterlab>=4.5.7; python_version >= '3.14'",
+  "jupyterlab-execute-time>=3.3.0; python_version >= '3.14'",
+  "matplotlib>=3.10.9; python_version >= '3.14'",
+  "xarray-sentinel[s3,zarr]; python_version >= '3.14'"
 ]
 
 [project]
