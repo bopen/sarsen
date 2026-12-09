@@ -4,7 +4,6 @@ from typing import Any
 from unittest import mock
 
 import dask
-import numpy as np
 import rioxarray
 import xarray as xr
 
@@ -313,9 +312,9 @@ def terrain_correction(
         assert simulated_beta_nought is not None
         logger.info("save simulated")
 
-        maybe_delayed = simulated_beta_nought.rio.to_raster(
+        maybe_delayed: Any = simulated_beta_nought.rio.to_raster(  # type: ignore[func-returns-value]
             simulated_urlpath,
-            dtype=np.float32,
+            dtype="float32",
             tiled=True,
             blockxsize=output_chunks,
             blockysize=output_chunks,
@@ -333,9 +332,9 @@ def terrain_correction(
 
     logger.info("save output")
 
-    maybe_delayed = geocoded.rio.to_raster(
+    maybe_delayed = geocoded.rio.to_raster(  # type: ignore[func-returns-value]
         output_urlpath,
-        dtype=np.float32,
+        dtype="float32",
         tiled=True,
         blockxsize=output_chunks,
         blockysize=output_chunks,
