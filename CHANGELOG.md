@@ -18,3 +18,6 @@
 - Replace `typer` with `click`, already required by `dask` and `rasterio`, for the
   `sarsen` command: the commands, arguments and options are the same, the help, now
   documenting the arguments and the options, and the errors are plain text.
+- Let PROJ download the grids needed to convert geoid heights to ellipsoid heights, unless
+  `PROJ_NETWORK=OFF` is set. Without the grids the DEM heights were silently left
+  unconverted; now a failed download is an error.
