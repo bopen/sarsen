@@ -70,9 +70,7 @@ The easiest way to install *sarsen* is in a *pip* environment.
 Note that in order to handle input DEM whose vertical coordinate is not on a known ellipsoid,
 for example *SRTM DEM* with heights over the *EGM96 geoid*, *PROJ* needs the appropriate
 [transformation grids](https://pyproj4.github.io/pyproj/stable/transformation_grids.html).
-*sarsen* lets *PROJ* download them automatically, unless you set the environment variable
-`PROJ_NETWORK=OFF`. In that case you need to install the grids yourself, otherwise the heights
-are silently left unconverted.
+*sarsen* lets *PROJ* download them automatically. To work offline, install the grids in advance.
 
 ## Command line usage
 
