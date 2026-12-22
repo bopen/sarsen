@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 import xarray as xr
 
 from sarsen import scene
@@ -13,7 +12,6 @@ def test_convert_to_dem_3d(dem_raster: xr.DataArray) -> None:
     assert res.sel(x=12.5, y=42, method="nearest")[2] == 17.0
 
 
-@pytest.mark.xfail()
 def test_transform_dem_3d(dem_raster: xr.DataArray) -> None:
     dem_3d = scene.convert_to_dem_3d(dem_raster)
 
@@ -21,7 +19,7 @@ def test_transform_dem_3d(dem_raster: xr.DataArray) -> None:
     res = scene.transform_dem_3d(dem_3d, dem_3d.rio.crs, "EPSG:4979")
 
     assert res.dims == ("axis", "y", "x")
-    # this assert fails if proj-data is not properly installed on the system
+    # this assert fails if PROJ cannot find or download the EGM96 geoid grid
     assert abs(res.sel(x=12.5, y=42, method="nearest")[2] - 65.613) < 0.001
 
     expected = [4634523.742, 1027449.178, 4245647.74]
