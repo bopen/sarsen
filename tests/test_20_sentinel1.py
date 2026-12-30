@@ -1,4 +1,6 @@
 import pathlib
+import re
+import shutil
 
 import numpy as np
 import pytest
@@ -57,3 +59,29 @@ def test_product_info() -> None:
 
     assert "product_type" in res
     assert np.allclose(res["geospatial_bbox"], expected_geospatial_bbox)
+
+
+def test_product_info_burst() -> None:
+    product = sentinel1.Sentinel1SarProduct(str(DATA_PATHS[2]), "IW1/VV/2")
+
+    res = product.product_info()
+
+    assert res["burst_id"] == product.measurement.attrs["burst_id"]
+
+
+def test_product_info_burst_without_burst_id(tmp_path: pathlib.Path) -> None:
+    # products older than IPF 3.40 have no burst id
+    product_path = tmp_path / DATA_PATHS[2].name
+    shutil.copytree(DATA_PATHS[2], product_path)
+    (annotation_path,) = product_path.glob("annotation/*.xml")
+    annotation = annotation_path.read_text(encoding="utf-8")
+    annotation = re.sub(r"<burstId.*?</burstId>", "", annotation)
+    annotation_path.write_text(annotation, encoding="utf-8")
+    expected = sentinel1.Sentinel1SarProduct(str(DATA_PATHS[2]), "IW1/VV/2")
+    product = sentinel1.Sentinel1SarProduct(str(product_path), "IW1/VV/2")
+
+    res = product.product_info()
+
+    assert "burst_id" not in res
+    assert res["geospatial_bbox"] == expected.product_info()["geospatial_bbox"]
+    assert product.geospatial_bounds() == expected.geospatial_bounds()
