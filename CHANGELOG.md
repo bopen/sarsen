@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.10.0 (unreleased)
+## 0.9.7 (unreleased)
 
 ### New features
 
@@ -21,3 +21,8 @@
 - Let PROJ download the grids needed to convert geoid heights to ellipsoid heights, unless
   `PROJ_NETWORK=OFF` is set. Without the grids the DEM heights were silently left
   unconverted; now a failed download is an error.
+
+### Bug fixes
+
+- Fix the random slowdowns and high memory use of the radiometric terrain correction, mostly
+  on GRD products. Interpolations with *xarray* later in the same process could be slow too.
