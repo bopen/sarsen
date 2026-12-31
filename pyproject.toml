@@ -66,6 +66,10 @@ requires-python = ">=3.11"
 [project.scripts]
 sarsen = "sarsen.__main__:app"
 
+[project.urls]
+changelog = "https://github.com/bopen/sarsen/blob/main/CHANGELOG.md"
+repository = "https://github.com/bopen/sarsen"
+
 [tool.coverage.run]
 branch = true
 

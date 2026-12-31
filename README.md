@@ -19,7 +19,7 @@ This Open Source project is sponsored by B-Open - https://www.bopen.eu.
     - Sentinel-1 Ground Range Detected (GRD) SM/IW/EW
   - reads uncompressed and compressed SAFE data products on the local computer and
     only uncompressed ones on a network via [*fsspec*](https://filesystem-spec.readthedocs.io)
-- accesses DEM data via [*rioxarray*](https://corteva.github.io/rioxarray):
+- accesses DEM data via [*rioxarray*](https://vylor.github.io/rioxarray):
   - reads local and remote data in virtually any raster format via
     [*rasterio*](https://rasterio.readthedocs.io) / [*GDAL*](https://gdal.org)
 - supports larger-than-memory and distributed data access and processing via *Dask*
@@ -71,6 +71,12 @@ Note that in order to handle input DEM whose vertical coordinate is not on a kno
 for example *SRTM DEM* with heights over the *EGM96 geoid*, *PROJ* needs the appropriate
 [transformation grids](https://pyproj4.github.io/pyproj/stable/transformation_grids.html).
 *sarsen* lets *PROJ* download them automatically. To work offline, install the grids in advance.
+
+The `--enable-dask-distributed` option needs the *distributed* package:
+
+```shell
+  pip install "dask[distributed]"
+```
 
 ## Command line usage
 
@@ -138,16 +144,21 @@ The radiometric correction can be activated using the key `correct_radiometry`:
 ...     product,
 ...     dem_urlpath="tests/data/Rome-30m-DEM.tif",
 ...     correct_radiometry="gamma_nearest",
+...     output_urlpath="RTC.tif",
 ... )
 
 ```
+
+A single burst of an SLC IW product can be selected by position, starting from 0, with a measurement
+group like `IW1/VV/3`, also in the command line, or by its id with the `burst_id` argument of
+`Sentinel1SarProduct`.
 
 ## Reference documentation
 
 This is the list of the reference documents:
 
 - the geometric terrain-correction algorithms are based on:
-  ["Guide to Sentinel-1 Geocoding" UZH-S1-GC-AD 1.10 26.03.2019](https://sentinel.esa.int/documents/247904/0/Guide-to-Sentinel-1-Geocoding.pdf/e0450150-b4e9-4b2d-9b32-dadf989d3bd3)
+  ["Guide to Sentinel-1 Geocoding" UZH-S1-GC-AD 1.12 19.05.2022](https://sentinels.copernicus.eu/documents/247904/1653442/Guide-to-Sentinel-1-Geocoding.pdf)
 - the radiometric terrain-correction algorithms are based on:
   [D. Small, "Flattening Gamma: Radiometric Terrain Correction for SAR Imagery," in IEEE Transactions on Geoscience and Remote Sensing, vol. 49, no. 8, pp. 3081-3093, Aug. 2011, doi: 10.1109/TGRS.2011.2120616](https://www.geo.uzh.ch/microsite/rsl-documents/research/publications/peer-reviewed-articles/201108-TGRS-Small-tcGamma-3809999360/201108-TGRS-Small-tcGamma.pdf)
 
