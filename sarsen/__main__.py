@@ -19,7 +19,7 @@ client_kwargs_json_option = click.option(
 chunks_option = click.option(
     "--chunks",
     default=1024,
-    help="Chunk size of the processing, 0 or less for no chunking.",
+    help="Chunk size of the processing, 0 or less for no chunking (only for gtc).",
 )
 grouping_area_factor_option = click.option(
     "--grouping-area-factor",
