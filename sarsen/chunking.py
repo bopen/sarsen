@@ -150,6 +150,15 @@ def simple_dask_map_overlap(
     kwargs: dict[Any, Any] = {},
     template: xr.DataArray | None = None,
 ) -> xr.DataArray:
+    if not obj.chunksizes:
+        raise ValueError("the radiometric correction needs chunks, set a chunk size")
+    for dim, sizes in obj.chunksizes.items():
+        if min(sizes) < bound:
+            raise ValueError(
+                f"the smallest chunk along {dim!r} is {min(sizes)} pixels, the radiometric "
+                f"correction needs at least {bound}: "
+                "use a larger DEM in that direction or adjust the chunk size"
+            )
 
     obj_ovelap = apply_dask_overlap(obj, depth=bound, allow_rechunk=False)
 

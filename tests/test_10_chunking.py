@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 import xarray as xr
 
 from sarsen import chunking
@@ -73,3 +74,13 @@ def test_map_overlap() -> None:
 
     res = chunking.map_overlap(function, obj=ds, chunks=10, bound=2)
     assert res.equals(ds.data_vars["data"])
+
+
+def test_map_overlap_error() -> None:
+    ds = xr.Dataset({"data": (("x", "y"), np.zeros((21, 30)))})
+
+    with pytest.raises(ValueError, match="along 'x' is 1 pixels"):
+        chunking.map_overlap(lambda x: x["data"], obj=ds.chunk(10), bound=2)
+
+    with pytest.raises(ValueError, match="set a chunk size"):
+        chunking.map_overlap(lambda x: x["data"], obj=ds, bound=2)
