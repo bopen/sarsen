@@ -187,20 +187,23 @@ def backward_geocode(
             y=slice(seed_step[0] // 2, None, seed_step[0]),
             x=slice(seed_step[1] // 2, None, seed_step[1]),
         )
-        orbit_time_seed, _, _ = backward_geocode_simple(
-            dem_ecef_seed,
-            orbit_interpolator,
-            orbit_time_guess,
-            dim,
-            zero_doppler_distance,
-            satellite_speed,
-            method,
-            orbit_time_prev_shift=orbit_time_prev_shift,
-        )
-        orbit_time_guess = orbit_time_seed.interp_like(
-            dem_ecef.sel(axis=0), kwargs={"fill_value": "extrapolate"}
-        )
-        maxiter = maxiter_after_seed
+        # chunks smaller than the seed step may not have the two points per direction needed by
+        #   the interpolation, they are small enough to be geocoded without a seed
+        if min(dem_ecef_seed.sizes["y"], dem_ecef_seed.sizes["x"]) > 1:
+            orbit_time_seed, _, _ = backward_geocode_simple(
+                dem_ecef_seed,
+                orbit_interpolator,
+                orbit_time_guess,
+                dim,
+                zero_doppler_distance,
+                satellite_speed,
+                method,
+                orbit_time_prev_shift=orbit_time_prev_shift,
+            )
+            orbit_time_guess = orbit_time_seed.interp_like(
+                dem_ecef.sel(axis=0), kwargs={"fill_value": "extrapolate"}
+            )
+            maxiter = maxiter_after_seed
 
     orbit_time, dem_distance, satellite_velocity = backward_geocode_simple(
         dem_ecef,
