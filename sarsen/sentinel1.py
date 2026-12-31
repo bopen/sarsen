@@ -315,7 +315,8 @@ class Sentinel1SarProduct(
             }
         )
         if self.burst_index is not None or self.burst_id is not None:
-            product_info["burst_id"] = self.measurement.attrs["burst_id"]
+            # products older than IPF 3.40 have no burst id
+            product_info["burst_id"] = self.measurement.attrs.get("burst_id", -1)
             product_info["geospatial_bounds"] = self.measurement.attrs[
                 "geospatial_bounds"
             ]
