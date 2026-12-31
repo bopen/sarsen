@@ -1,7 +1,28 @@
+import os
+import pathlib
+
 import numpy as np
+import pytest
 import xarray as xr
 
 from sarsen import scene
+
+DATA_PATH = os.path.join(os.path.dirname(__file__), "data")
+
+
+def test_open_dem_raster_no_vertical_crs() -> None:
+    dem_path = os.path.join(DATA_PATH, "Lazio-30m-DEM.tif")
+
+    with pytest.warns(UserWarning, match="no vertical CRS"):
+        scene.open_dem_raster(dem_path)
+
+
+def test_open_dem_raster_no_crs(tmp_path: pathlib.Path) -> None:
+    dem_path = str(tmp_path / "dem.tif")
+    xr.DataArray(np.zeros((2, 2)), dims=("y", "x")).rio.to_raster(dem_path)
+
+    with pytest.raises(ValueError, match="has no CRS"):
+        scene.open_dem_raster(dem_path)
 
 
 def test_convert_to_dem_3d(dem_raster: xr.DataArray) -> None:

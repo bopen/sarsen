@@ -8,6 +8,8 @@
 - Select a single SLC IW burst by position with a `measurement_group` like `IW1/VV/3`.
 - Add the abstract `OrbitInterpolator` class; `SarProduct.orbit_interpolator()`
   returns the best one for the product.
+- Warn when the DEM has no vertical CRS, as its heights are taken as heights over the ellipsoid,
+  and raise a clear error when it has no CRS.
 - Support Python 3.15.
 
 ### Breaking changes

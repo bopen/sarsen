@@ -1,8 +1,10 @@
 import os
+import warnings
 from typing import Any
 
 import numpy as np
 import numpy.typing as npt
+import pyproj
 import xarray as xr
 from rasterio import warp
 
@@ -20,6 +22,20 @@ def open_dem_raster(
     dem_urlpath: str, engine: str = "rasterio", **kwargs: Any
 ) -> xr.DataArray:
     dem_raster = xr.open_dataarray(dem_urlpath, engine=engine, **kwargs)
+    crs = dem_raster.rio.crs
+    if crs is None:
+        raise ValueError(
+            f"the DEM {dem_urlpath!r} has no CRS, add it, for example for the Copernicus DEM: "
+            "gdal_translate -a_srs EPSG:4326+3855 dem.tif dem-egm2008.tif"
+        )
+    # a CRS with a vertical reference has three axes
+    if len(pyproj.CRS(crs).axis_info) < 3:
+        warnings.warn(
+            f"the DEM {dem_urlpath!r} has no vertical CRS, "
+            "its heights are taken as heights over the ellipsoid. "
+            "If they are over a geoid, add it to the DEM, for example for the Copernicus DEM: "
+            "gdal_translate -a_srs EPSG:4326+3855 dem.tif dem-egm2008.tif"
+        )
     if dem_raster.y.diff("y").values[0] < 0:
         dem_raster = dem_raster.isel(y=slice(None, None, -1))
     dem_raster.attrs["long_name"] = "elevation"
