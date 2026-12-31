@@ -37,7 +37,7 @@ Requirements status: :white_check_mark: for final and :construction: for draft
 
 1. :white_check_mark: _Geometric terrain correction_:
    Shall apply geometric terrain corrections based on
-   [D. Small et al, "Guide to Sentinel-1 Geocoding" UZH-S1-GC-AD 1.10 26.03.2019](https://sentinel.esa.int/documents/247904/1653442/Guide-to-Sentinel-1-Geocoding.pdf)
+   [D. Small et al, "Guide to Sentinel-1 Geocoding" UZH-S1-GC-AD 1.12 19.05.2022](https://sentinels.copernicus.eu/documents/247904/1653442/Guide-to-Sentinel-1-Geocoding.pdf)
 
 1. :white_check_mark: _Internal geometric accuracy_: Interferometric accuracy (validated outside of the package with a tighter zero-Doppler tolerance, `zero_doppler_distance=0.001`)
 
