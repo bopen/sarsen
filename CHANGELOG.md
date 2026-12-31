@@ -36,3 +36,5 @@
 - Fix the error in the terrain corrections with `--enable-dask-distributed`.
 - Fix the error in `Sentinel1SarProduct.product_info()` for a single burst of products without
   burst ids, older than IPF 3.40: `burst_id` is now `-1`.
+- Fix the missing values, or the error, with `--seed-step` in chunks not much larger than the
+  seed step, for example the last ones of the DEM.

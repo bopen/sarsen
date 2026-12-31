@@ -1,5 +1,6 @@
 import numpy as np
 import numpy.typing as npt
+import pytest
 import xarray as xr
 
 from sarsen import geocoding, orbit
@@ -58,3 +59,18 @@ def test_backward_geocode(dem_ecef: xr.DataArray, orbit_ds: xr.Dataset) -> None:
     res = geocoding.backward_geocode(dem_ecef, orbit_interpolator, method="newton")
 
     assert isinstance(res, xr.Dataset)
+
+
+@pytest.mark.parametrize(
+    "y_size, x_size", [(100, 100), (40, 100), (100, 40), (10, 100)]
+)
+def test_backward_geocode_seed_step(
+    dem_ecef: xr.DataArray, orbit_ds: xr.Dataset, y_size: int, x_size: int
+) -> None:
+    orbit_interpolator = orbit.OrbitPolyfitInterpolator.from_position(orbit_ds.position)
+    dem_ecef = dem_ecef.isel(y=slice(y_size), x=slice(x_size))
+    expected = geocoding.backward_geocode(dem_ecef, orbit_interpolator)
+
+    res = geocoding.backward_geocode(dem_ecef, orbit_interpolator, seed_step=(32, 32))
+
+    assert np.allclose(res.orbit_time, expected.orbit_time, atol=1e-3)
